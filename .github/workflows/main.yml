@@ -29,16 +29,14 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: Install dependencies
-        run: npm install @capacitor/core@7.4.3 @capacitor/android@7.4.3 @capacitor/cli@7.4.3
+      - name: Install Capacitor
+        run: npm install --no-save @capacitor/core@7.4.3 @capacitor/cli@7.4.3 @capacitor/android@7.4.3
 
-    - name: Prepare web assets
-      run: |
-        mkdir -p www
-        cp index.html www/
-        cp *.jpg www/ 2>/dev/null || true
-        cp *.png www/ 2>/dev/null || true
-        cp -R assets www/assets 2>/dev/null || true
+      - name: Prepare web assets
+        run: |
+          mkdir -p www
+          cp index.html www/
+          find . -maxdepth 1 -type f \( -name '*.jpg' -o -name '*.png' \) -exec cp {} www/ \;
 
       - name: Create Android project
         run: npx cap add android
