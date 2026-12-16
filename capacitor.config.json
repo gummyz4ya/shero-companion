@@ -1,0 +1,12 @@
+{
+  "appId": "com.shero.companion",
+  "appName": "Şero Companion",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
