@@ -28,8 +28,8 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: Install dependencies
-        run: npm install
+      -       - name: Install dependencies
+        run: npm install @capacitor/core@7.4.3 @capacitor/android@7.4.3 @capacitor/cli@7.4.3
 
       - name: Create Android project
         run: npx cap add android
